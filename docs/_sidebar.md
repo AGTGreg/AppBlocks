@@ -1,6 +1,7 @@
 - **GETTING STARTED**
 
 - [Introduction](README.md)
+- [Tutorial](tutorial.html ':ignore')
 - [Why AppBlocks?](whyappblocks.md)
 
 - **CORE CONCEPTS**

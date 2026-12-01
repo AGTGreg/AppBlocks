@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppBlocks Interactive Tutorial</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono|Source+Sans+Pro:300,400,600">
+  <style>
+    body {
+      margin: 0;
+      padding: 1rem;
+      font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #34495e;
+    }
+    main { max-width: 1100px; margin: 0 auto; }
+    a { color: #42b983; }
+    h1, h2 { color: #2c3e50; font-weight: 600; }
+    h2 { margin-top: 2.5rem; padding-bottom: .3rem; border-bottom: 1px solid #eee; }
+    code { font-family: "Roboto Mono", Monaco, monospace; font-size: .85em; }
+    pre {
+      margin: 0;
+      padding: 1rem;
+      overflow-x: auto;
+      background: #f8f8f8;
+      border-radius: 4px;
+      line-height: 1.5;
+    }
+    .example { display: grid; gap: 1rem; }
+    .example > * { min-width: 0; }
+    .demo { padding: 1rem; border: 2px solid #42b983; border-radius: 4px; }
+    .demo h3 { margin-top: 0; }
+    button {
+      margin: .2rem .2rem .2rem 0;
+      padding: .4rem .9rem;
+      font: inherit;
+      color: #fff;
+      background: #42b983;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    @media (min-width: 900px) {
+      .example { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AppBlocks Interactive Tutorial</h1>
+  <p>Learn AppBlocks by example. Each section below shows a small piece of code and runs that same code live, so you can click around and watch it react.</p>
+  <p><a href="./">&larr; Back to the AppBlocks docs</a></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/appblocks@2.1.1/dist/appblocks.min.js"></script>
+
+  <!-- 1. Your first AppBlock -->
+  <section>
+    <h2>1. Your first AppBlock</h2>
+    <p>An AppBlock needs a container to render into and a template to render. Placeholders like <code>{data.visits}</code> show your data, and <code>setData()</code> updates it and re-renders the app.</p>
+    <div class="example">
+<pre><code>&lt;div id="first-app"&gt;&lt;/div&gt;
+
+&lt;template id="first-template"&gt;
+  &lt;h3&gt;{data.message}&lt;/h3&gt;
+  &lt;p&gt;You've been here {data.visits} times.&lt;/p&gt;
+  &lt;button id="first-visit-btn"&gt;Visit Again&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+  var firstApp = new AppBlock({
+    el: document.getElementById('first-app'),
+    template: document.getElementById('first-template'),
+    data: {
+      message: "Welcome to AppBlocks!",
+      visits: 0
+    },
+    events: {
+      'click #first-visit-btn': function() {
+        var currentVisits = this.Parent.data.visits;
+        this.Parent.setData({ visits: currentVisits + 1 });
+      }
+    }
+  });
+&lt;/script&gt;</code></pre>
+      <div class="demo"><div id="first-app"></div></div>
+    </div>
+  </section>
+
+  <template id="first-template">
+    <h3>{data.message}</h3>
+    <p>You've been here {data.visits} times.</p>
+    <button id="first-visit-btn">Visit Again</button>
+  </template>
+
+  <script>
+    var firstApp = new AppBlock({
+      el: document.getElementById('first-app'),
+      template: document.getElementById('first-template'),
+      data: {
+        message: "Welcome to AppBlocks!",
+        visits: 0
+      },
+      events: {
+        'click #first-visit-btn': function() {
+          var currentVisits = this.Parent.data.visits;
+          this.Parent.setData({ visits: currentVisits + 1 });
+        }
+      }
+    });
+  </script>
+
+  <!-- 2. Events -->
+  <section>
+    <h2>2. Events</h2>
+    <p>Event handlers live in the <code>events</code> object as <code>"eventName selector"</code> keys. Inside a handler, <code>this.Parent</code> is your app.</p>
+    <div class="example">
+<pre><code>&lt;div id="events-app"&gt;&lt;/div&gt;
+
+&lt;template id="events-template"&gt;
+  &lt;p&gt;Count: {data.count}&lt;/p&gt;
+  &lt;button id="events-increment"&gt;+&lt;/button&gt;
+  &lt;button id="events-decrement"&gt;-&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+  var eventsApp = new AppBlock({
+    el: document.getElementById('events-app'),
+    template: document.getElementById('events-template'),
+    data: {
+      count: 0
+    },
+    events: {
+      'click #events-increment': function(e, element) {
+        this.Parent.setData({
+          count: this.Parent.data.count + 1
+        });
+      },
+      'click #events-decrement': function(e, element) {
+        this.Parent.setData({
+          count: this.Parent.data.count - 1
+        });
+      }
+    }
+  });
+&lt;/script&gt;</code></pre>
+      <div class="demo"><div id="events-app"></div></div>
+    </div>
+  </section>
+
+  <template id="events-template">
+    <p>Count: {data.count}</p>
+    <button id="events-increment">+</button>
+    <button id="events-decrement">-</button>
+  </template>
+
+  <script>
+    var eventsApp = new AppBlock({
+      el: document.getElementById('events-app'),
+      template: document.getElementById('events-template'),
+      data: {
+        count: 0
+      },
+      events: {
+        'click #events-increment': function(e, element) {
+          this.Parent.setData({
+            count: this.Parent.data.count + 1
+          });
+        },
+        'click #events-decrement': function(e, element) {
+          this.Parent.setData({
+            count: this.Parent.data.count - 1
+          });
+        }
+      }
+    });
+  </script>
+
+  <!-- 3. Filters -->
+  <section>
+    <h2>3. Filters</h2>
+    <p>Filters transform a value before it is shown: <code>{data.name|uppercase}</code>. Chain them with <code>|</code>. Every filter gets your app as its first parameter, so it can read other data like the tax rate.</p>
+    <div class="example">
+<pre><code>&lt;div id="filters-app"&gt;&lt;/div&gt;
+
+&lt;template id="filters-template"&gt;
+  &lt;p&gt;Welcome, {data.name|uppercase}!&lt;/p&gt;
+  &lt;p&gt;Total: {data.price|currency}&lt;/p&gt;
+  &lt;p&gt;With tax {data.tax}%: {data.price|afterTaxes|currency}&lt;/p&gt;
+  &lt;button id="filters-raise-price"&gt;Raise price by $10&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+  var filtersApp = new AppBlock({
+    el: document.getElementById('filters-app'),
+    template: document.getElementById('filters-template'),
+    data: {
+      name: 'john doe',
+      price: 49.99,
+      tax: 23
+    },
+    filters: {
+      uppercase(self, value) {
+        return value.toUpperCase();
+      },
+      afterTaxes(self, value) {
+        return value + (value * self.data.tax / 100);
+      },
+      currency(self, value) {
+        return '$ ' + value.toFixed(2);
+      }
+    },
+    events: {
+      'click #filters-raise-price': function() {
+        this.Parent.setData({ price: this.Parent.data.price + 10 });
+      }
+    }
+  });
+&lt;/script&gt;</code></pre>
+      <div class="demo"><div id="filters-app"></div></div>
+    </div>
+  </section>
+
+  <template id="filters-template">
+    <p>Welcome, {data.name|uppercase}!</p>
+    <p>Total: {data.price|currency}</p>
+    <p>With tax {data.tax}%: {data.price|afterTaxes|currency}</p>
+    <button id="filters-raise-price">Raise price by $10</button>
+  </template>
+
+  <script>
+    var filtersApp = new AppBlock({
+      el: document.getElementById('filters-app'),
+      template: document.getElementById('filters-template'),
+      data: {
+        name: 'john doe',
+        price: 49.99,
+        tax: 23
+      },
+      filters: {
+        uppercase(self, value) {
+          return value.toUpperCase();
+        },
+        afterTaxes(self, value) {
+          return value + (value * self.data.tax / 100);
+        },
+        currency(self, value) {
+          return '$ ' + value.toFixed(2);
+        }
+      },
+      events: {
+        'click #filters-raise-price': function() {
+          this.Parent.setData({ price: this.Parent.data.price + 10 });
+        }
+      }
+    });
+  </script>
+
+  <!-- 4. c-if / c-ifnot -->
+  <section>
+    <h2>4. c-if / c-ifnot</h2>
+    <p><code>c-if</code> shows an element only when its expression is true, and <code>c-ifnot</code> only when it is false. Expressions can compare values, like <code>data.score &gt; 60</code>.</p>
+    <div class="example">
+<pre><code>&lt;div id="conditions-app"&gt;&lt;/div&gt;
+
+&lt;template id="conditions-template"&gt;
+  &lt;p c-if="data.isLoggedIn"&gt;Welcome back!&lt;/p&gt;
+  &lt;p c-ifnot="data.isLoggedIn"&gt;Please log in&lt;/p&gt;
+  &lt;button id="conditions-toggle-login"&gt;Log in / Log out&lt;/button&gt;
+
+  &lt;p&gt;Score: {data.score}&lt;/p&gt;
+  &lt;p c-if="data.score &gt; 60"&gt;You passed!&lt;/p&gt;
+  &lt;button id="conditions-score-up"&gt;+20 points&lt;/button&gt;
+  &lt;button id="conditions-score-down"&gt;-20 points&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+  var conditionsApp = new AppBlock({
+    el: document.getElementById('conditions-app'),
+    template: document.getElementById('conditions-template'),
+    data: {
+      isLoggedIn: false,
+      score: 50
+    },
+    events: {
+      'click #conditions-toggle-login': function() {
+        this.Parent.setData({ isLoggedIn: !this.Parent.data.isLoggedIn });
+      },
+      'click #conditions-score-up': function() {
+        this.Parent.setData({ score: this.Parent.data.score + 20 });
+      },
+      'click #conditions-score-down': function() {
+        this.Parent.setData({ score: this.Parent.data.score - 20 });
+      }
+    }
+  });
+&lt;/script&gt;</code></pre>
+      <div class="demo"><div id="conditions-app"></div></div>
+    </div>
+  </section>
+
+  <template id="conditions-template">
+    <p c-if="data.isLoggedIn">Welcome back!</p>
+    <p c-ifnot="data.isLoggedIn">Please log in</p>
+    <button id="conditions-toggle-login">Log in / Log out</button>
+
+    <p>Score: {data.score}</p>
+    <p c-if="data.score > 60">You passed!</p>
+    <button id="conditions-score-up">+20 points</button>
+    <button id="conditions-score-down">-20 points</button>
+  </template>
+
+  <script>
+    var conditionsApp = new AppBlock({
+      el: document.getElementById('conditions-app'),
+      template: document.getElementById('conditions-template'),
+      data: {
+        isLoggedIn: false,
+        score: 50
+      },
+      events: {
+        'click #conditions-toggle-login': function() {
+          this.Parent.setData({ isLoggedIn: !this.Parent.data.isLoggedIn });
+        },
+        'click #conditions-score-up': function() {
+          this.Parent.setData({ score: this.Parent.data.score + 20 });
+        },
+        'click #conditions-score-down': function() {
+          this.Parent.setData({ score: this.Parent.data.score - 20 });
+        }
+      }
+    });
+  </script>
+
+  <!-- 5. c-for -->
+  <section>
+    <h2>5. c-for</h2>
+    <p><code>c-for</code> repeats an element for every item in an array. With <code>key, value in ...</code> it walks over the entries of an object.</p>
+    <div class="example">
+<pre><code>&lt;div id="loops-app"&gt;&lt;/div&gt;
+
+&lt;template id="loops-template"&gt;
+  &lt;ul&gt;
+    &lt;li c-for="user in data.users"&gt;
+      {user.name} - {user.role}
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button id="loops-add-user"&gt;Add user&lt;/button&gt;
+  &lt;button id="loops-remove-user"&gt;Remove last user&lt;/button&gt;
+
+  &lt;div c-for="key, value in data.settings"&gt;
+    &lt;strong&gt;{key}:&lt;/strong&gt; {value}
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+  var loopsApp = new AppBlock({
+    el: document.getElementById('loops-app'),
+    template: document.getElementById('loops-template'),
+    data: {
+      users: [
+        { name: 'Alice', role: 'Admin' },
+        { name: 'Bob', role: 'User' },
+        { name: 'Charlie', role: 'User' }
+      ],
+      settings: {
+        theme: 'dark',
+        language: 'en',
+        notifications: true
+      }
+    },
+    events: {
+      'click #loops-add-user': function() {
+        var users = this.Parent.data.users.concat({ name: 'Dana', role: 'User' });
+        this.Parent.setData({ users: users });
+      },
+      'click #loops-remove-user': function() {
+        var users = this.Parent.data.users.slice(0, -1);
+        this.Parent.setData({ users: users });
+      }
+    }
+  });
+&lt;/script&gt;</code></pre>
+      <div class="demo"><div id="loops-app"></div></div>
+    </div>
+  </section>
+
+  <template id="loops-template">
+    <ul>
+      <li c-for="user in data.users">
+        {user.name} - {user.role}
+      </li>
+    </ul>
+    <button id="loops-add-user">Add user</button>
+    <button id="loops-remove-user">Remove last user</button>
+
+    <div c-for="key, value in data.settings">
+      <strong>{key}:</strong> {value}
+    </div>
+  </template>
+
+  <script>
+    var loopsApp = new AppBlock({
+      el: document.getElementById('loops-app'),
+      template: document.getElementById('loops-template'),
+      data: {
+        users: [
+          { name: 'Alice', role: 'Admin' },
+          { name: 'Bob', role: 'User' },
+          { name: 'Charlie', role: 'User' }
+        ],
+        settings: {
+          theme: 'dark',
+          language: 'en',
+          notifications: true
+        }
+      },
+      events: {
+        'click #loops-add-user': function() {
+          var users = this.Parent.data.users.concat({ name: 'Dana', role: 'User' });
+          this.Parent.setData({ users: users });
+        },
+        'click #loops-remove-user': function() {
+          var users = this.Parent.data.users.slice(0, -1);
+          this.Parent.setData({ users: users });
+        }
+      }
+    });
+  </script>
+
+  <!-- 6. Methods -->
+  <section>
+    <h2>6. Methods</h2>
+    <p>Methods hold your app's logic. Call them from events with <code>this.Parent.methods.name(this.Parent, ...)</code>, or straight from the template, like <code>{todoCount()}</code>, where the app is passed in for you.</p>
+    <div class="example">
+<pre><code>&lt;div id="methods-app"&gt;&lt;/div&gt;
+
+&lt;template id="methods-template"&gt;
+  &lt;button id="methods-add-todo"&gt;Add todo&lt;/button&gt;
+  &lt;p&gt;You have {todoCount()} todos.&lt;/p&gt;
+  &lt;p c-ifnot="hasTodos()"&gt;Nothing to do!&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li c-for="todo in data.todos"&gt;
+      {todo.text}
+      &lt;button class="methods-remove-btn" data-id="{todo.id}"&gt;Remove&lt;/button&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+  var methodsApp = new AppBlock({
+    el: document.getElementById('methods-app'),
+    template: document.getElementById('methods-template'),
+    data: {
+      todos: [],
+      nextId: 1,
+      todoTexts: ['Read the docs', 'Build an AppBlock', 'Share it with a friend']
+    },
+    methods: {
+      addTodo(self) {
+        var texts = self.data.todoTexts;
+        var updatedTodos = self.data.todos.concat({
+          id: self.data.nextId,
+          text: texts[(self.data.nextId - 1) % texts.length]
+        });
+        self.setData({
+          todos: updatedTodos,
+          nextId: self.data.nextId + 1
+        });
+      },
+      removeTodo(self, id) {
+        var updatedTodos = self.data.todos.filter(function(todo) {
+          return todo.id !== id;
+        });
+        self.setData({ todos: updatedTodos });
+      },
+      todoCount(self) {
+        return self.data.todos.length;
+      },
+      hasTodos(self) {
+        return self.data.todos.length &gt; 0;
+      }
+    },
+    events: {
+      'click #methods-add-todo': function() {
+        this.Parent.methods.addTodo(this.Parent);
+      },
+      'click .methods-remove-btn': function(e, element) {
+        var id = parseInt(element.dataset.id);
+        this.Parent.methods.removeTodo(this.Parent, id);
+      }
+    }
+  });
+&lt;/script&gt;</code></pre>
+      <div class="demo"><div id="methods-app"></div></div>
+    </div>
+  </section>
+
+  <template id="methods-template">
+    <button id="methods-add-todo">Add todo</button>
+    <p>You have {todoCount()} todos.</p>
+    <p c-ifnot="hasTodos()">Nothing to do!</p>
+    <ul>
+      <li c-for="todo in data.todos">
+        {todo.text}
+        <button class="methods-remove-btn" data-id="{todo.id}">Remove</button>
+      </li>
+    </ul>
+  </template>
+
+  <script>
+    var methodsApp = new AppBlock({
+      el: document.getElementById('methods-app'),
+      template: document.getElementById('methods-template'),
+      data: {
+        todos: [],
+        nextId: 1,
+        todoTexts: ['Read the docs', 'Build an AppBlock', 'Share it with a friend']
+      },
+      methods: {
+        addTodo(self) {
+          var texts = self.data.todoTexts;
+          var updatedTodos = self.data.todos.concat({
+            id: self.data.nextId,
+            text: texts[(self.data.nextId - 1) % texts.length]
+          });
+          self.setData({
+            todos: updatedTodos,
+            nextId: self.data.nextId + 1
+          });
+        },
+        removeTodo(self, id) {
+          var updatedTodos = self.data.todos.filter(function(todo) {
+            return todo.id !== id;
+          });
+          self.setData({ todos: updatedTodos });
+        },
+        todoCount(self) {
+          return self.data.todos.length;
+        },
+        hasTodos(self) {
+          return self.data.todos.length > 0;
+        }
+      },
+      events: {
+        'click #methods-add-todo': function() {
+          this.Parent.methods.addTodo(this.Parent);
+        },
+        'click .methods-remove-btn': function(e, element) {
+          var id = parseInt(element.dataset.id);
+          this.Parent.methods.removeTodo(this.Parent, id);
+        }
+      }
+    });
+  </script>
+
+  <h2>What's next?</h2>
+  <p>AppBlocks can also load data from APIs, with built-in loading and error states. Read about it in <a href="./#/requests">HTTP Requests</a>, or explore the rest of the <a href="./">AppBlocks docs</a>.</p>
+</main>
+</body>
+</html>

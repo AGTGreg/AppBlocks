@@ -8,6 +8,8 @@ The goal of AppBlocks is to provide all the necessary ingredients to develop mic
 
 > **New to AppBlocks?** Read about the [AppBlocks use case](whyappblocks.md) to understand when and why you might want to use it.
 
+> **Learn by example:** The [interactive tutorial](tutorial.html ':ignore') runs every example live on the page.
+
 ## Installation
 
 ### Option 1: CDN (Quickest)

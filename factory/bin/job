@@ -618,16 +618,19 @@ def cmd_merge(job):
     if merged.returncode != 0:
         git(job, "merge", "--abort", check=False)
         return fail(f"The branch conflicts with {BASE}:\n\n```\n{merged.stdout.strip()}\n```")
+    # Pin the commit before the gate runs the branch's code, and ship only that.
+    sha = git(job, "rev-parse", "HEAD").stdout.strip()
     gate = subprocess.run([str(BIN / "gate"), job["id"], "--merge"], capture_output=True, text=True)
     if gate.returncode != 0:
         return fail(f"The gate failed after syncing with {BASE}. "
                     f"See round-{job['round']}/merge-checks.md.\n\n{gate.stdout.strip()}")
+    if header(round_dir(job) / "merge-checks.md").get("COMMIT") != sha:
+        return fail(f"The gate checked another commit than {sha[:7]}.")
     try:
-        git(job, "push", "origin", job["branch"])
+        git(job, "push", "origin", f"{sha}:refs/heads/{job['branch']}")
         if gh_json("pr", "view", str(job["pr"]), "--json", "isDraft")["isDraft"]:
             gh("pr", "ready", str(job["pr"]))
-        gh("pr", "merge", str(job["pr"]), f"--{CONFIG['merge_method']}",
-           "--match-head-commit", git(job, "rev-parse", "HEAD").stdout.strip())
+        gh("pr", "merge", str(job["pr"]), f"--{CONFIG['merge_method']}", "--match-head-commit", sha)
     except Refused as e:
         return fail(f"The merge failed:\n\n```\n{e}\n```")
     # GitHub may already have deleted the branch on merge.

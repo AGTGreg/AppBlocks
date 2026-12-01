@@ -12,3 +12,5 @@ coverage/
 build-cjs/
 .benchmarks/
 tmp/
+/factory/jobs/
+/.worktrees/

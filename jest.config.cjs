@@ -14,6 +14,8 @@ module.exports = {
   moduleFileExtensions: ['js'],
   verbose: true,
   testPathIgnorePatterns: ['/node_modules/'],
+  // Software factory job worktrees are full repo copies; keep them out of root runs.
+  modulePathIgnorePatterns: ['<rootDir>/.worktrees/'],
   // Transform JS and MJS files with babel-jest so we can consume ESM code and
   // transpile it to CommonJS for the Jest/node runtime.
   transform: {

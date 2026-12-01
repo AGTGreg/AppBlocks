@@ -1,3 +1,7 @@
 .github/prompts/
 .specify/
 specs/
+.worktrees/
+factory/
+.claude/
+AGENTS.md

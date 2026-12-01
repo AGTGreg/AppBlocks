@@ -20,7 +20,11 @@
   "protected_paths": [
     "factory/checks.sh",
     "factory/config.json",
-    "dist/*"
+    "dist/*",
+    "package.json",
+    "package-lock.json",
+    "jest.config.cjs",
+    "babel.config.cjs"
   ],
   "ports": { "base": 5100, "step": 10 },
   "prices_usd_per_mtok": {

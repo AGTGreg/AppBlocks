@@ -478,6 +478,11 @@ def advance(job, stage):
         want = "APPROVE" if stage == "merging" else "ESCALATE"
         line = first_line(d / "decision.md")
         require(line == want, f"decision.md starts with {line!r}, not {want}")
+        if stage == "merging":
+            # Merge only the commit the gate and the reviewers saw.
+            reviewed = header(round_dir(job) / "checks.md").get("COMMIT")
+            require(reviewed == git(job, "rev-parse", "HEAD").stdout.strip(),
+                    f"HEAD moved since round {job['round']} was reviewed; run the gate and reviews again")
 
     elif old == "needs-human":
         feedback = sorted(d.glob("feedback-*.md"))
@@ -621,7 +626,8 @@ def cmd_merge(job):
         git(job, "push", "origin", job["branch"])
         if gh_json("pr", "view", str(job["pr"]), "--json", "isDraft")["isDraft"]:
             gh("pr", "ready", str(job["pr"]))
-        gh("pr", "merge", str(job["pr"]), f"--{CONFIG['merge_method']}")
+        gh("pr", "merge", str(job["pr"]), f"--{CONFIG['merge_method']}",
+           "--match-head-commit", git(job, "rev-parse", "HEAD").stdout.strip())
     except Refused as e:
         return fail(f"The merge failed:\n\n```\n{e}\n```")
     # GitHub may already have deleted the branch on merge.
